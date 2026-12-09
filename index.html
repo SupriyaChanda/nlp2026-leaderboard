@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSET346 NLP Project Leaderboard [Project ID-1]</title>
+<meta name="description" content="Final leaderboard of the NLP course project, scored on a blind test set with Macro F1, Weighted F1 and Accuracy.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #F3F5F9;
+    --surface: #FFFFFF;
+    --ink: #101B33;
+    --muted: #5B6783;
+    --line: #DCE1EC;
+    --bar: #0E7C7B;
+    --bar-soft: #BFE0DF;
+    --gold: #F0A202;
+    --silver: #9AA5BD;
+    --bronze: #C27C4B;
+    --focus: #2F4BFF;
+    --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+    --body: "Instrument Sans", "Segoe UI", system-ui, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --paper: #0D1322;
+      --surface: #141C31;
+      --ink: #E9EDF7;
+      --muted: #96A2BE;
+      --line: #263250;
+      --bar: #3CC4C0;
+      --bar-soft: #1C3B45;
+      --silver: #7F8AA6;
+      --focus: #7C8DFF;
+    }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--body);
+    font-size: 16px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  :focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; border-radius: 6px; }
+
+  /* Header */
+  header { padding: 64px 0 8px; }
+  .course { color: var(--muted); font-size: 15px; margin: 0 0 14px; }
+  h1 {
+    font-family: var(--display);
+    font-weight: 800;
+    font-size: clamp(40px, 7vw, 76px);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    margin: 0 0 20px;
+    max-width: 14ch;
+  }
+  .lede { max-width: 56ch; color: var(--muted); font-size: 18px; margin: 0; }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 15px; }
+  .facts b { font-family: var(--display); font-weight: 700; font-size: 18px; margin-right: 4px; }
+  .facts li { color: var(--muted); }
+
+  /* Podium */
+  .podium {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr 1fr;
+    align-items: end;
+    gap: 12px;
+    margin: 56px 0 8px;
+  }
+  .step {
+    position: relative;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 14px 14px 0 0;
+    padding: 18px 18px 16px;
+    height: var(--h);
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    transform-origin: bottom;
+  }
+  .step::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 6px; background: var(--c); }
+  .step .place { font-family: var(--display); font-weight: 800; font-size: 44px; line-height: 1; color: var(--c); }
+  .step .name { font-family: var(--display); font-weight: 700; font-size: 24px; margin-top: 6px; }
+  .step .score { color: var(--muted); font-size: 14px; margin-top: 2px; }
+  .step .score b { color: var(--ink); font-weight: 600; font-size: 16px; }
+  .step.p1 { --c: var(--gold); order: 2; }
+  .step.p2 { --c: var(--silver); order: 1; }
+  .step.p3 { --c: var(--bronze); order: 3; }
+  .podium-base { height: 6px; background: var(--ink); border-radius: 0 0 6px 6px; margin-bottom: 56px; }
+
+  /* Controls */
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: center; justify-content: space-between;
+    padding-bottom: 16px;
+  }
+  .controls h2 { font-family: var(--display); font-size: 28px; font-weight: 700; margin: 0; letter-spacing: -0.01em; }
+  .tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 3px; }
+  .seg button {
+    font: inherit; font-size: 14px; font-weight: 500; color: var(--muted);
+    background: none; border: 0; padding: 7px 14px; border-radius: 7px; cursor: pointer;
+  }
+  .seg button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .seg button:not([aria-pressed="true"]):hover { color: var(--ink); }
+  .search {
+    font: inherit; font-size: 15px; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+    padding: 9px 14px; width: 190px;
+  }
+  .search::placeholder { color: var(--muted); }
+
+  /* Table */
+  .board { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+  .head, .row {
+    display: grid;
+    grid-template-columns: 56px 130px repeat(3, minmax(0, 1fr));
+    gap: 20px;
+    align-items: center;
+    padding: 14px 22px;
+  }
+  .head { font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); padding-top: 12px; padding-bottom: 12px; }
+  .row { border-bottom: 1px solid var(--line); }
+  .row:last-child { border-bottom: 0; }
+  .row:hover { background: color-mix(in srgb, var(--bar-soft) 35%, transparent); }
+  .rank { font-family: var(--display); font-weight: 700; font-size: 20px; }
+  .row.top .rank { color: var(--c); }
+  .gname { font-weight: 600; }
+  .m { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+  .m .v { font-size: 15px; color: var(--muted); }
+  .m.on .v { color: var(--ink); font-weight: 600; font-size: 17px; }
+  .track { height: 6px; background: var(--bar-soft); border-radius: 4px; overflow: hidden; }
+  .fill { height: 100%; width: calc(var(--w) * 1%); background: var(--bar); opacity: 0.45; border-radius: 4px; transform-origin: left; }
+  .m.on .fill { opacity: 1; }
+  .m .lab { display: none; font-size: 12px; color: var(--muted); }
+  .empty { padding: 36px 22px; color: var(--muted); text-align: center; }
+
+  footer { padding: 28px 0 64px; color: var(--muted); font-size: 14px; max-width: 70ch; }
+  footer p { margin: 0 0 8px; }
+
+  /* One entrance moment: podium rises, bars fill */
+  @media (prefers-reduced-motion: no-preference) {
+    .step { animation: rise 0.9s cubic-bezier(.2,.8,.2,1) both; }
+    .step.p1 { animation-delay: 0.25s; }
+    .step.p2 { animation-delay: 0.1s; }
+    .step.p3 { animation-delay: 0.4s; }
+    .fill { animation: grow 0.9s cubic-bezier(.2,.8,.2,1) 0.5s both; }
+    @keyframes rise { from { transform: scaleY(0.2); opacity: 0; } to { transform: scaleY(1); opacity: 1; } }
+    @keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  }
+
+  @media (max-width: 760px) {
+    header { padding-top: 44px; }
+    .podium { gap: 8px; }
+    .step { padding: 14px 12px; }
+    .step .place { font-size: 32px; }
+    .step .name { font-size: 18px; }
+    .head { display: none; }
+    .row { grid-template-columns: 44px 1fr; gap: 10px 14px; padding: 16px 18px; }
+    .row .m { grid-column: 1 / -1; flex-direction: row; align-items: center; gap: 10px; }
+    .m .lab { display: block; width: 92px; flex: none; }
+    .m .track { flex: 1; }
+    .m .v { width: 52px; text-align: right; }
+    .search { width: 100%; }
+    .tools { width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<header class="wrap">
+  <p class="course">Natural Language Processing · Bennett University</p>
+  <h1>Project leaderboard</h1>
+  <p class="lede">Every group built a model, hosted it, and we ran all of them on the same blind test set. Groups are ranked by Macro F1.</p>
+  <ul class="facts" id="facts"></ul>
+</header>
+
+<main class="wrap">
+  <section class="podium" id="podium" aria-label="Top three groups"></section>
+  <div class="podium-base" aria-hidden="true"></div>
+
+  <section aria-labelledby="all-h">
+    <div class="controls">
+      <h2 id="all-h">All groups</h2>
+      <div class="tools">
+        <div class="seg" role="group" aria-label="Sort by">
+          <button type="button" data-k="macro" aria-pressed="true">Macro F1</button>
+          <button type="button" data-k="weighted" aria-pressed="false">Weighted F1</button>
+          <button type="button" data-k="acc" aria-pressed="false">Accuracy</button>
+        </div>
+        <input class="search" id="q" type="search" placeholder="Find your group" aria-label="Find your group">
+      </div>
+    </div>
+
+    <div class="board">
+      <div class="head" aria-hidden="true">
+        <span>Rank</span><span>Group</span><span>Macro F1</span><span>Weighted F1</span><span>Accuracy</span>
+      </div>
+      <div id="rows"></div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Rank is always by Macro F1. Sorting by another metric changes the order of the rows, not the official rank.</p>
+    <p>Groups with identical Macro F1 appear in the order of the original results file.</p>
+  </footer>
+</main>
+
+<script>
+  // Update this array when results change. Rank is the official rank by Macro F1.
+  const DATA = [
+    [1,"Group 5",0.8555,0.8732,0.872],
+    [2,"Group 4",0.8521,0.8744,0.870],
+    [3,"Group 27",0.7989,0.8157,0.812],
+    [4,"Group 8",0.7232,0.7281,0.728],
+    [5,"Group 17",0.7114,0.7224,0.718],
+    [6,"Group 11",0.7065,0.7193,0.714],
+    [7,"Group 6",0.7065,0.7049,0.708],
+    [8,"Group 1",0.6969,0.6889,0.692],
+    [9,"Group 15",0.6952,0.7178,0.716],
+    [10,"Group 25",0.6945,0.7035,0.704],
+    [11,"Group 12",0.6655,0.6535,0.656],
+    [12,"Group 14",0.6407,0.6596,0.656],
+    [13,"Group 2",0.6295,0.6487,0.648],
+    [14,"Group 9",0.6282,0.6357,0.638],
+    [15,"Group 7",0.6102,0.6309,0.622],
+    [16,"Group 26",0.5682,0.5249,0.566],
+    [17,"Group 21",0.5657,0.5637,0.574],
+    [18,"Group 24",0.5518,0.5375,0.540],
+    [19,"Group 3",0.5505,0.5199,0.532],
+    [20,"Group 19",0.5493,0.5384,0.548],
+    [21,"Group 30",0.5338,0.5515,0.538],
+    [22,"Group 23",0.5087,0.4920,0.522],
+    [23,"Group 18",0.4983,0.4484,0.542],
+    [24,"Group 10",0.4588,0.4904,0.494],
+    [25,"Group 29",0.4533,0.4458,0.454],
+    [26,"Group 13",0.4317,0.4424,0.448],
+    [27,"Group 22",0.3577,0.3288,0.422]
+  ].map(([rank, name, macro, weighted, acc]) => ({ rank, name, macro, weighted, acc }));
+
+  const METRICS = [
+    { k: "macro", label: "Macro F1" },
+    { k: "weighted", label: "Weighted F1" },
+    { k: "acc", label: "Accuracy" }
+  ];
+  const fmt = v => v.toFixed(4);
+  const median = arr => {
+    const s = [...arr].sort((a, b) => a - b), n = s.length;
+    return n % 2 ? s[(n - 1) / 2] : (s[n / 2 - 1] + s[n / 2]) / 2;
+  };
+
+  let sortKey = "macro";
+  let query = "";
+
+  // Facts line
+  document.getElementById("facts").innerHTML = `
+    <li><b>${DATA.length}</b>groups ranked</li>
+    <li><b>${fmt(DATA[0].macro)}</b>best Macro F1</li>
+    <li><b>${fmt(median(DATA.map(d => d.macro)))}</b>median Macro F1</li>`;
+
+  // Podium
+  const heights = { 1: 250, 2: 205, 3: 170 };
+  document.getElementById("podium").innerHTML = DATA.slice(0, 3).map(d => `
+    <div class="step p${d.rank}" style="--h:${heights[d.rank]}px">
+      <div class="place">${d.rank}</div>
+      <div class="name">${d.name}</div>
+      <div class="score">Macro F1 <b>${fmt(d.macro)}</b></div>
+    </div>`).join("");
+
+  function render() {
+    const q = query.trim().toLowerCase();
+    const list = DATA
+      .filter(d => d.name.toLowerCase().includes(q))
+      .sort((a, b) => b[sortKey] - a[sortKey] || a.rank - b.rank);
+
+    const rows = document.getElementById("rows");
+    if (!list.length) {
+      rows.innerHTML = `<div class="empty">No group matches “${query.replace(/</g, "&lt;")}”. Try a number, for example 12.</div>`;
+      return;
+    }
+    const colors = { 1: "var(--gold)", 2: "var(--silver)", 3: "var(--bronze)" };
+    rows.innerHTML = list.map(d => `
+      <div class="row${d.rank <= 3 ? " top" : ""}" style="--c:${colors[d.rank] || "inherit"}">
+        <div class="rank">${d.rank}</div>
+        <div class="gname">${d.name}</div>
+        ${METRICS.map(m => `
+          <div class="m${m.k === sortKey ? " on" : ""}">
+            <span class="lab">${m.label}</span>
+            <span class="v">${fmt(d[m.k])}</span>
+            <div class="track"><div class="fill" style="--w:${(d[m.k] * 100).toFixed(1)}"></div></div>
+          </div>`).join("")}
+      </div>`).join("");
+  }
+
+  document.querySelectorAll(".seg button").forEach(btn => {
+    btn.addEventListener("click", () => {
+      sortKey = btn.dataset.k;
+      document.querySelectorAll(".seg button").forEach(b => b.setAttribute("aria-pressed", b === btn));
+      render();
+    });
+  });
+  document.getElementById("q").addEventListener("input", e => { query = e.target.value; render(); });
+
+  render();
+</script>
+</body>
+</html>
